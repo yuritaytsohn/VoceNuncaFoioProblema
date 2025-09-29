@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Você Nunca Foi o Problema - Por Yuri Taytsohn</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Configurações Gerais --- */
+        html {
+            scroll-behavior: smooth; /* Para rolagem suave ao clicar nos links do menu */
+        }
+        body {
+            margin: 0;
+            padding-top: 60px; /* Espaço para o menu de navegação fixo */
+            font-family: 'Lato', sans-serif;
+            background-color: #F4F4F4;
+            color: #333333;
+        }
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+        }
+        section {
+            padding: 80px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* --- MENU DE NAVEGAÇÃO FIXO --- */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 960px;
+            padding: 0 20px;
+        }
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            transition: color 0.9s ease;
+        }
+        nav a:hover {
+            color: #C0392B;
+        }
+        .nav-logo {
+            font-family: 'Merriweather', serif;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .nav-button {
+            background-color: #C0392B;
+            color: white !important;
+            border-radius: 5px;
+        }
+        .nav-button:hover {
+            background-color: #a93226;
+            color: white !important;
+        }
+
+        /* --- Seção de Abertura (Herói) --- */
+        .hero {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        
+        /* --- SEÇÃO DE DEPOIMENTOS (NOVA) --- */
+        .testimonials {
+            background-color: #FFFFFF;
+        }
+        .testimonial-card {
+            background-color: #F4F4F4;
+            border-left: 5px solid #D4AC0D;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+        .testimonial-card p {
+            font-style: italic;
+        }
+        .testimonial-card cite {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* --- RODAPÉ (NOVO) --- */
+        footer {
+            background-color: #333333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+
+
+        /* --- BOTÃO COM TRANSIÇÃO --- */
+        .cta-button {
+            background-color: #C0392B;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: background-color 0.9s ease, transform 0.9s ease, box-shadow 0.9s ease;
+        }
+        .cta-button:hover {
+            background-color: #a93226;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        /* --- Seção de Abertura (Herói) --- */
+        .hero {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            padding: 80px 40px;
+        }
+        .hero .text {
+            flex: 1;
+        }
+        .hero .image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero img {
+            max-width: 400px;
+            border-radius: 10px;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        /* --- IMAGENS COM TRANSIÇÃO --- */
+        .book-section img, .author-section img, .hero img {
+            transition: transform 0.9s ease;
+        }
+        .book-section img:hover, .author-section img:hover, .hero img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Seção do Livro --- */
+        .book-section {
+             background-color: #FFFFFF;
+        }
+        .book-section img {
+            max-width: 250px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Seção Sobre o Autor --- */
+        .author-section img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #D4AC0D;
+        }
+        
+        /* --- Seção de Compra Final --- */
+        .final-cta {
+            background-color: #333333;
+            color: white;
+        }
+        .final-cta h2 {
+            color: #FFFFFF;
+        }
+
+        /* --- ANIMAÇÃO DE FADE-IN (para o JavaScript) --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+
+        /* Outros estilos permanecem os mesmos... */
+        .cta-button{background-color:#C0392B;color:white;padding:15px 30px;text-decoration:none;font-weight:bold;border-radius:5px;display:inline-block;margin-top:20px;box-shadow:0 4px 8px rgba(0,0,0,0.1);transition:background-color .3s ease,transform .3s ease,box-shadow .3s ease}.cta-button:hover{background-color:#a93226;transform:translateY(-3px);box-shadow:0 6px 12px rgba(0,0,0,0.2)}.hero .text{flex:1}.hero .image{flex:1;text-align:center}.hero img{max-width:400px;border-radius:10px}.hero h1{font-size:3em;margin-bottom:10px}.book-section img,.author-section img,.hero img{transition:transform .4s ease}.book-section img:hover,.author-section img:hover,.hero img:hover{transform:scale(1.05)}.book-section{background-color:#fff}.book-section img{max-width:250px;box-shadow:0 10px 20px rgba(0,0,0,0.1)}.author-section img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #D4AC0D}.final-cta{background-color:#333;color:white}.final-cta h2{color:#fff}.fade-in-section{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}.fade-in-section.is-visible{opacity:1;transform:translateY(0)}
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="nav-logo">Yuri Taytsohn</a>
+            <div>
+                <a href="#home">HOME</a>
+                <a href="#author">CONHEÇA O AUTOR</a>
+                <a href="#social">MÍDIAS SOCIAIS</a>
+                <a href="#buy" class="nav-button">COMPRE AGORA</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero fade-in-section">
+
+<div class="container" style="display: flex; align-items: center; gap: 40px;">
+            <div class="text">
+                <h1>Você Nunca Foi o Problema.</h1>
+                <p>Sua jornada para se libertar de relações tóxicas e redescobrir seu valor começa agora.</p>
+                <a href="#buy" class="cta-button">QUERO MEU LIVRO AGORA</a>
+            </div>
+            <div class="image">
+                <img src="1.jpeg" alt="Autor Yuri Taytsohn sorrindo">
+            </div>
+        </div>
+
+
+        </section>
+
+    <section id="identify" class="container fade-in-section">
+
+        <h2>Você se Identifica?</h2>
+        <p><em>"Sente que pisa em ovos constantemente?"</em></p>
+        <p><em>"Você se desculpa mesmo quando não está errado(a)?"</em></p>
+        <p><em>"Sua autoestima foi abalada por um relacionamento?"</em></p>
+        <h3>Se você respondeu 'sim', este livro foi escrito para você.</h3>
+    </section>
+
+    <section id="book" class="book-section fade-in-section">
+        <div class="container">
+            <img src="2.jpeg" alt="Capa do livro Você Nunca Foi o Problema">
+            <h2>O que você vai encontrar neste livro:</h2>
+            <ul style="list-style: none; padding: 0; line-height: 1.8;">
+                <li><strong>Entenda:</strong> Os sinais claros do abuso narcisista.</li>
+                <li><strong>Sobreviva:</strong> Ferramentas práticas para sair do ciclo tóxico.</li>
+                <li><strong>Cure-se:</strong> Passos para reconstruir sua autoconfiança e amor-próprio.</li>
+            </ul>
+        </div>
+    
+    <section id="testimonials" class="testimonials fade-in-section">
+        <div class="container">
+            <h2>O que os leitores estão dizendo:</h2>
+            <div class="testimonial-card">
+                <p>"Este livro foi um divisor de águas na minha vida. Pela primeira vez, entendi que a culpa não era minha e encontrei um caminho claro para a cura."</p>
+                <cite>- Ana B., São Paulo</cite>
+            </div>
+            <div class="testimonial-card">
+                <p>"Uma leitura obrigatória para quem se sente preso em um relacionamento tóxico. As ferramentas são práticas e a mensagem é profundamente libertadora."</p>
+                <cite>- Marcos R., Rio de Janeiro</cite>
+            </div>
+        </div>
+    </section>
+
+    <section id="author" class="author-section container fade-in-section">
+        <img src="3.jpeg" alt="Foto do autor Yuri Taytsohn">
+        <h2>Sobre o Autor</h2>
+        <p style="max-width: 600px; margin: 20px auto;"><p>Sou graduado em Direito e em Teologia, e minha jornada intelectual sempre foi guiada pela busca de compreender profundamente a mente, o comportamento e as relações humanas. A filosofia, o desenvolvimento pessoal e o estudo dos vínculos emocionais sempre fizeram parte do meu caminho, não apenas como área de estudo, mas como estilo de vida e missão.</p>
+<p>Meu propósito vai muito além de produzir conhecimento: ele está ancorado na transformação de pessoas e na construção de algo maior: famílias saudáveis, relacionamentos maduros e uma geração com raízes profundas, firmadas em valores, responsabilidade afetiva e propósito.</p>
+<p>Ao longo dos anos, dediquei-me a entender como nossas escolhas, crenças e conexões moldam quem somos e o que nos tornamos. Essa visão ampla e integrada me permite unir fundamentos da psicologia, reflexões filosóficas e princípios da teologia para oferecer uma compreensão completa e prática da vida e das relações.</p>
+<p>Neste livro, concentro-me em um tema tão fascinante quanto delicado: o transtorno de personalidade narcisista e seus impactos nos relacionamentos. Aqui, reúno conhecimento técnico, experiências e reflexões para ajudar o leitor a reconhecer padrões nocivos, compreender as sutilezas da manipulação e, acima de tudo, recuperar a própria liberdade emocional. Mais do que páginas de teoria, este é um convite para transformação pessoal.
+</p>
+    </section>
+
+    <section id="buy" class="final-cta fade-in-section">
+        <div class="container">
+            <h2>Não espere mais um dia para iniciar sua transformação.</h2>
+            <p>Adquira sua cópia hoje mesmo e dê o primeiro passo na sua jornada de cura.</p>
+            <a href="#" class="cta-button">COMPRAR NA AMAZON</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observer = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15 // A animação começa quando 10% do elemento está visível
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+
+    <footer id="social">
+        <h3>Acompanhe nas Mídias Sociais</h3>
+        <div>
+            <a href="#" target="_blank">INSTAGRAM</a>
+            <a href="#" target="_blank">YOUTUBE</a>
+            <a href="#" target="_blank">FACEBOOK</a>
+        </div>
+    </footer>
+
+    <script>
+        // Script de animação de scroll...
+    </script>
+
+</body>
+</html>
